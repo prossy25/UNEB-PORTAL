@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Report a suspected forged academic certificate to UNEB — Uganda National Examinations Board Anti-Fraud Unit. Available 24/7." />
+  <title>Report a Forgery | UNEB Certificate Verification Portal Uganda 2025</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── Report page specific styles ── */
+
+    .urgency-bar {
+      background: #c0392b;
+      color: #fff;
+      text-align: center;
+      padding: .6rem 1.5rem;
+      font-size: .88rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+    }
+
+    .report-form-wrapper {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .report-form-header {
+      background: var(--navy);
+      padding: 1.5rem 2rem;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .report-form-header h2 { color: var(--white); margin-bottom: .3rem; }
+    .report-form-header p  { color: #8aa0c4; font-size: .9rem; margin: 0; }
+
+    .report-form-body { padding: 2rem; }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: .35rem;
+    }
+
+    .form-group label .req {
+      color: #c0392b;
+      margin-left: .15rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: .6rem .9rem;
+      border: 1px solid var(--grey-200);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: .93rem;
+      color: var(--text-body);
+      background: var(--white);
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--navy-light);
+      box-shadow: 0 0 0 3px rgba(30,64,128,.12);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+    .form-section-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--navy);
+      font-weight: 600;
+      padding: .5rem 0 .5rem;
+      border-bottom: 2px solid var(--gold);
+      margin-bottom: 1.2rem;
+      margin-top: 1.6rem;
+    }
+
+    .form-section-title:first-of-type { margin-top: 0; }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+
+    .checkbox-group label {
+      display: flex;
+      align-items: flex-start;
+      gap: .65rem;
+      font-size: .88rem;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text-body);
+      cursor: pointer;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      margin-top: .15rem;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: .85rem;
+      background: #c0392b;
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+      margin-top: 1rem;
+    }
+
+    .submit-btn:hover  { background: #a93226; transform: translateY(-1px); }
+    .submit-btn:active { transform: translateY(0); }
+
+    /* Hotline card */
+    .hotline-card {
+      background: #c0392b;
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 1.8rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hotline-card .hotline-label {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #f5b7b1;
+      margin-bottom: .5rem;
+    }
+
+    .hotline-card .hotline-number {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin: .3rem 0;
+    }
+
+    .hotline-card p {
+      font-size: .85rem;
+      color: #f5b7b1;
+      margin: 0;
+    }
+
+    /* What to expect steps */
+    .expect-list {
+      list-style: none;
+      padding: 0;
+      counter-reset: expect-counter;
+      display: flex;
+      flex-direction: column;
+      gap: .85rem;
+    }
+
+    .expect-list li {
+      counter-increment: expect-counter;
+      display: flex;
+      gap: .9rem;
+      align-items: flex-start;
+      font-size: .9rem;
+    }
+
+    .expect-list li::before {
+      content: counter(expect-counter);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--white);
+      background: var(--navy);
+      min-width: 1.8rem;
+      height: 1.8rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Anonymous notice */
+    .anon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: #e8f8f2;
+      color: #1a7a4a;
+      border: 1px solid #a9dfbf;
+      border-radius: 2rem;
+      padding: .35rem .9rem;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .status-tracker {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1px;
+      background: var(--grey-200);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--grey-200);
+    }
+
+    .status-step {
+      background: var(--white);
+      padding: 1rem .9rem;
+      text-align: center;
+    }
+
+    .status-step .icon { font-size: 1.4rem; margin-bottom: .4rem; }
+
+    .status-step h4 {
+      font-size: .8rem;
+      color: var(--navy);
+      margin-bottom: .2rem;
+    }
+
+    .status-step p {
+      font-size: .75rem;
+      color: var(--grey-600);
+      margin: 0;
+    }
+
+    .status-step.active { background: var(--navy); }
+    .status-step.active h4 { color: var(--gold-light); }
+    .status-step.active p  { color: #8aa0c4; }
+  </style>
+</head>
+<body class="page-wrapper">
+
+  <!-- ═══════════════════════════════ ALERT BANNER ═══════════════════════════════ -->
+  <div class="alert-banner" role="alert">
+    ⚠ Urgent Notice: Rising Certificate Forgeries — Verify Before You Hire — Use This Portal
+  </div>
+
+  <!-- ═══════════════════════════════ HEADER ════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="index.html" class="site-logo" aria-label="UNEB Certificate Verification Portal Home">
+        <div class="logo-badge" aria-hidden="true">UNEB</div>
+        <div class="logo-text">
+          Certificate Verification Portal
+          <span>Uganda National Examinations Board · 2025</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="centres.html">Regional Centres</a></li>
+          <li><a href="contact.html">Contact &amp; Verify</a></li>
+          <li><a href="report.html" class="active" aria-current="page">Report Forgery</a></li>
+          <li><a href="guidelines.html">Employer Guidelines</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ── Secondary urgency bar ──────────────────────────────────────────────── -->
+  <div class="urgency-bar" role="complementary">
+    🚨 Anti-Fraud Unit Active 24/7 &nbsp;·&nbsp; Toll-Free Hotline: <strong>0800-100-200</strong>
+    &nbsp;·&nbsp; All reports are treated with strict confidentiality
+  </div>
+
+  <!-- ═══════════════════════════════ MAIN ══════════════════════════════════════ -->
+  <main>
+
+    <!-- ── HERO ─────────────────────────────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="report-hero-heading">
+      <div class="container hero-content">
+        <p class="hero-eyebrow">Anti-Fraud Unit — Secure Reporting</p>
+        <h1 id="report-hero-heading">Report a Suspected Forged Certificate</h1>
+        <p>
+          If you have encountered what you believe to be a counterfeit UCE, UACE, university
+          degree, or other academic certificate, report it immediately using the secure form
+          below. All reports are investigated by UNEB's dedicated Anti-Fraud Unit in
+          collaboration with the Uganda Police Force CID.
+        </p>
+        <div class="hero-badges">
+          <span class="badge gold">Strictly Confidential</span>
+          <span class="badge">Anonymous Reports Accepted</span>
+          <span class="badge">24/7 Hotline Available</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <div class="card-grid two-col mt-4">
+
+        <!-- ══ LEFT COLUMN — Form ══════════════════════════════════════════════ -->
+        <div>
+
+          <div class="anon-badge">
+            🔒 &nbsp; Anonymous Reporting Available
+          </div>
+
+          <div class="report-form-wrapper">
+
+            <div class="report-form-header">
+              <h2>Forgery Report Form</h2>
+              <p>
+                Complete all required fields marked with an asterisk (*). You may
+                choose to submit anonymously — your identity will never be disclosed
+                to the subject of the report.
+              </p>
+            </div>
+
+            <div class="report-form-body">
+
+              <!-- SECTION A: Reporter Details -->
+              <p class="form-section-title">Section A — Reporter Details (Optional if Anonymous)</p>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="reporter-name">Full Name</label>
+                  <input type="text" id="reporter-name" name="reporter-name"
+                    placeholder="Your full name (optional)" />
+                </div>
+                <div class="form-group">
+                  <label for="reporter-org">Organisation / Employer</label>
+                  <input type="text" id="reporter-org" name="reporter-org"
+                    placeholder="e.g. Kampala Capital City Authority" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="reporter-email">Email Address</label>
+                  <input type="email" id="reporter-email" name="reporter-email"
+                    placeholder="you@organisation.co.ug (optional)" />
+                </div>
+                <div class="form-group">
+                  <label for="reporter-phone">Telephone Number</label>
+                  <input type="tel" id="reporter-phone" name="reporter-phone"
+                    placeholder="+256 7XX XXX XXX (optional)" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <span>Reporter Capacity</span>
+                </label>
+                <select id="reporter-capacity" name="reporter-capacity">
+                  <option value="">— Select your role —</option>
+                  <option value="employer">Employer / HR Manager</option>
+                  <option value="institution">Academic Institution</option>
+                  <option value="regulator">Government / Regulatory Body</option>
+                  <option value="individual">Private Individual</option>
+                  <option value="law-enforcement">Law Enforcement Officer</option>
+                  <option value="anonymous">Anonymous — prefer not to say</option>
+                </select>
+              </div>
+
+              <!-- SECTION B: Subject of Report -->
+              <p class="form-section-title">Section B — Person Holding the Suspected Forged Certificate</p>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="subject-name">Subject's Full Name <span class="req">*</span></label>
+                  <input type="text" id="subject-name" name="subject-name"
+                    placeholder="Name as it appears on the certificate" required />
+                </div>
+                <div class="form-group">
+                  <label for="subject-nin">National ID Number (if known)</label>
+                  <input type="text" id="subject-nin" name="subject-nin"
+                    placeholder="e.g. CM9100000XXXXX" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="subject-role">Current Role / Position Held</label>
+                  <input type="text" id="subject-role" name="subject-role"
+                    placeholder="e.g. Accounts Officer, Nurse, Teacher" />
+                </div>
+                <div class="form-group">
+                  <label for="subject-employer">Subject's Employer / Institution</label>
+                  <input type="text" id="subject-employer" name="subject-employer"
+                    placeholder="Organisation where subject works" />
+                </div>
+              </div>
+
+              <!-- SECTION C: Certificate Details -->
+              <p class="form-section-title">Section C — Suspected Forged Certificate Details</p>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cert-type-report">Certificate Type <span class="req">*</span></label>
+                  <select id="cert-type-report" name="cert-type-report" required>
+                    <option value="">— Select type —</option>
+                    <option value="uce">Uganda Certificate of Education (UCE / O-Level)</option>
+                    <option value="uace">Uganda Advanced Certificate of Education (UACE / A-Level)</option>
+                    <option value="degree">University Degree Certificate</option>
+                    <option value="diploma">Diploma Certificate</option>
+                    <option value="ubteb">UBTEB Vocational / Technical Certificate</option>
+                    <option value="ple">Primary Leaving Examination (PLE) Certificate</option>
+                    <option value="other">Other (describe below)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="cert-year">Examination Year on Certificate</label>
+                  <input type="text" id="cert-year" name="cert-year"
+                    placeholder="e.g. 2019" maxlength="4" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cert-school">School / Institution Name on Certificate</label>
+                  <input type="text" id="cert-school" name="cert-school"
+                    placeholder="e.g. Kololo Senior Secondary School" />
+                </div>
+                <div class="form-group">
+                  <label for="cert-index">Index Number on Certificate</label>
+                  <input type="text" id="cert-index" name="cert-index"
+                    placeholder="e.g. U0012 / 025" />
+                </div>
+              </div>
+
+              <!-- SECTION D: Reasons for Suspicion -->
+              <p class="form-section-title">Section D — Reasons for Suspecting Forgery <span class="req">*</span></p>
+
+              <div class="form-group">
+                <div class="checkbox-group" role="group" aria-labelledby="reasons-label">
+                  <label><input type="checkbox" name="reason" value="font" /> Inconsistent or mixed fonts / typefaces on the certificate</label>
+                  <label><input type="checkbox" name="reason" value="seal" /> Missing, blurred, or poorly reproduced UNEB official seal</label>
+                  <label><input type="checkbox" name="reason" value="watermark" /> Absent or faint watermark when held to light</label>
+                  <label><input type="checkbox" name="reason" value="index" /> Index number format does not match UNEB conventions</label>
+                  <label><input type="checkbox" name="reason" value="grades" /> Implausible or inconsistent grade distribution</label>
+                  <label><input type="checkbox" name="reason" value="mismatch" /> Certificate details do not match other provided documents</label>
+                  <label><input type="checkbox" name="reason" value="qr" /> QR code scan failed or returned incorrect candidate details</label>
+                  <label><input type="checkbox" name="reason" value="paper" /> Paper quality, weight, or texture appears incorrect</label>
+                  <label><input type="checkbox" name="reason" value="admission" /> Candidate admitted to having obtained the certificate irregularly</label>
+                  <label><input type="checkbox" name="reason" value="other-reason" /> Other (describe in detail below)</label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="description">Detailed Description of Suspected Forgery <span class="req">*</span></label>
+                <textarea id="description" name="description" rows="5"
+                  placeholder="Please describe in as much detail as possible why you suspect the certificate is forged. Include any specific observations about the document's appearance, the candidate's behaviour, or any other relevant information..."
+                  required></textarea>
+              </div>
+
+              <!-- SECTION E: Evidence -->
+              <p class="form-section-title">Section E — Supporting Evidence</p>
+
+              <div class="form-group">
+                <label for="evidence-upload">Upload Scanned Copy of Suspected Certificate</label>
+                <input type="file" id="evidence-upload" name="evidence-upload"
+                  accept=".pdf,.jpg,.jpeg,.png"
+                  style="padding: .45rem .5rem; font-size:.85rem;" />
+                <p style="font-size:.75rem; color:var(--grey-600); margin-top:.3rem;">
+                  Accepted formats: PDF, JPG, PNG. Maximum file size: 10MB.
+                  Uploading a scan greatly assists the investigation.
+                </p>
+              </div>
+
+              <div class="form-group">
+                <label for="additional-evidence">Additional Evidence or Context</label>
+                <textarea id="additional-evidence" name="additional-evidence" rows="3"
+                  placeholder="Describe any other evidence you hold, such as emails, witness statements, or other documents..."></textarea>
+              </div>
+
+              <!-- SECTION F: Declaration -->
+              <p class="form-section-title">Section F — Declaration</p>
+
+              <div class="form-group">
+                <div class="checkbox-group">
+                  <label>
+                    <input type="checkbox" id="declaration" name="declaration" required />
+                    I declare that the information provided in this report is, to the best of my
+                    knowledge, truthful and accurate. I understand that knowingly submitting a
+                    false report is an offence under the Anti-Corruption Act 2009.
+                    <span class="req">*</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" id="consent-contact" name="consent-contact" />
+                    I consent to UNEB's Anti-Fraud Unit contacting me for further information
+                    regarding this report (optional — uncheck to remain anonymous).
+                  </label>
+                </div>
+              </div>
+
+              <button type="button" class="submit-btn"
+                onclick="alert('Thank you for your report. In the live portal, your report would be securely submitted to UNEB\'s Anti-Fraud Unit and you would receive a reference number within 24 hours. Toll-free hotline: 0800-100-200.');">
+                🚨 Submit Forgery Report to UNEB
+              </button>
+
+              <p style="font-size:.75rem; color:var(--grey-600); margin-top:.8rem; text-align:center;">
+                Your report will be assigned a unique reference number and forwarded to the
+                UNEB Anti-Fraud Unit within one hour of submission.
+              </p>
+
+            </div><!-- /report-form-body -->
+          </div><!-- /report-form-wrapper -->
+
+        </div><!-- /left column -->
+
+        <!-- ══ RIGHT COLUMN — Info Panels ══════════════════════════════════════ -->
+        <div>
+
+          <!-- Hotline card -->
+          <div class="hotline-card mb-3">
+            <p class="hotline-label">24/7 Anti-Fraud Hotline</p>
+            <div class="hotline-number">0800-100-200</div>
+            <p>Toll-free from all Ugandan networks<br />Available 24 hours, 7 days a week</p>
+            <p style="margin-top:.75rem; font-size:.8rem; color:#fadbd8;">
+              For urgent matters, such as a candidate currently presenting a
+              suspected forgery, call immediately rather than using the online form.
+            </p>
+          </div>
+
+          <!-- What happens next -->
+          <div class="card mb-3">
+            <p class="card-label">After You Submit</p>
+            <h3>What Happens Next</h3>
+            <p style="font-size:.88rem; margin-bottom:1rem; color:var(--grey-600);">
+              Here is exactly what UNEB does after receiving your forgery report.
+            </p>
+            <ol class="expect-list">
+              <li>
+                <div>
+                  <strong>Within 1 hour</strong> — Your report is logged, assigned a unique reference
+                  number, and forwarded to the Anti-Fraud Unit duty officer on shift.
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Within 24 hours</strong> — An investigator is assigned and makes initial
+                  contact with the reporter (if contact details were provided).
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Days 2–5</strong> — UNEB cross-references the reported certificate against
+                  national examination records and conducts a preliminary forensic document review.
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Day 5–7</strong> — If forgery is confirmed, UNEB notifies the reporter,
+                  informs the Uganda Police Force CID, and issues a Forgery Confirmation Notice.
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Ongoing</strong> — UNEB coordinates with law enforcement for prosecution.
+                  Reporters who provided contact details receive case updates at each key milestone.
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Confidentiality assurance -->
+          <div class="card mb-3">
+            <p class="card-label">Your Protection</p>
+            <h3>Confidentiality &amp; Whistleblower Protection</h3>
+            <p style="font-size:.9rem;">
+              All reports submitted through this portal are treated with the highest level
+              of confidentiality. UNEB does not disclose the identity of reporters to the
+              subject of any investigation, nor to any third party, without the express
+              written consent of the reporter.
+            </p>
+            <p style="font-size:.9rem;">
+              Reporters who submit in good faith are protected from civil and criminal
+              liability under UNEB's Anti-Fraud Policy 2024 and the Whistleblowers
+              Protection Act, Cap. 156. Submitting a false report, however, constitutes
+              an offence under the Anti-Corruption Act 2009.
+            </p>
+            <div class="info-box mt-2" style="font-size:.85rem;">
+              <strong>Anonymous Reports:</strong> Leaving reporter details blank is fully
+              supported. Anonymous reports are investigated with the same priority as
+              identified reports.
+            </div>
+          </div>
+
+          <!-- Report status tracker -->
+          <div class="card mb-3">
+            <p class="card-label">Track Your Report</p>
+            <h3>Report Status Tracker</h3>
+            <p style="font-size:.88rem; margin-bottom:1rem; color:var(--grey-600);">
+              After submitting, use your reference number to track progress through these stages.
+            </p>
+            <div class="status-tracker" aria-label="Report processing stages">
+              <div class="status-step">
+                <div class="icon">📥</div>
+                <h4>Received</h4>
+                <p>Report logged &amp; reference issued</p>
+              </div>
+              <div class="status-step active">
+                <div class="icon">🔍</div>
+                <h4>Under Review</h4>
+                <p>Investigator assigned</p>
+              </div>
+              <div class="status-step">
+                <div class="icon">🧪</div>
+                <h4>Forensic Check</h4>
+                <p>Document examination</p>
+              </div>
+              <div class="status-step">
+                <div class="icon">⚖️</div>
+                <h4>Outcome</h4>
+                <p>Report issued to reporter</p>
+              </div>
+            </div>
+            <div class="form-group mt-3" style="display:flex; gap:.6rem; align-items:flex-end;">
+              <div style="flex:1;">
+                <label for="ref-lookup" style="display:block; font-size:.78rem; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:.04em; margin-bottom:.3rem;">
+                  Reference Number
+                </label>
+                <input type="text" id="ref-lookup" placeholder="e.g. UNEB-AFU-2025-XXXXX"
+                  style="width:100%; padding:.55rem .8rem; border:1px solid var(--grey-200); border-radius:var(--radius); font-family:var(--font-body); font-size:.88rem;" />
+              </div>
+              <button type="button" class="btn btn-dark"
+                onclick="alert('Reference number lookup will be available in the live portal. Please call 0800-100-200 to check your report status.');"
+                style="white-space:nowrap; padding:.6rem 1rem;">
+                Check Status
+              </button>
+            </div>
+          </div>
+
+          <!-- Other ways to report -->
+          <div class="card mb-3">
+            <p class="card-label">Alternative Reporting Channels</p>
+            <h3>Other Ways to Report</h3>
+            <dl class="contact-details" style="margin-top:.75rem;">
+              <dt>Hotline</dt>
+              <dd><a href="tel:0800100200">0800-100-200</a> (toll-free, 24/7)</dd>
+              <dt>Email</dt>
+              <dd><a href="mailto:antifraud@uneb.ac.ug">antifraud@uneb.ac.ug</a></dd>
+              <dt>Walk-in</dt>
+              <dd>Any UNEB regional examination centre — <a href="centres.html">see Centres page</a></dd>
+              <dt>Post</dt>
+              <dd>Anti-Fraud Unit, UNEB, P.O. Box 7066, Kampala, Uganda</dd>
+              <dt>Police</dt>
+              <dd>Uganda Police Force CID — <a href="tel:+256414257581">+256 41 4257581</a></dd>
+            </dl>
+          </div>
+
+        </div><!-- /right column -->
+
+      </div><!-- /card-grid -->
+
+    </div><!-- /container -->
+
+  </main>
+
+  <!-- ═══════════════════════════════ FOOTER ════════════════════════════════════ -->
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-col">
+          <h4>UNEB Headquarters</h4>
+          <address>
+            Uganda National Examinations Board<br />
+            Plot 35, Martyrs Way, Ntinda<br />
+            P.O. Box 7066<br />
+            Kampala, Uganda
+          </address>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Details</h4>
+          <p>
+            📞 +256 41 4286509 / +256 41 4286510<br />
+            📠 +256 41 4254933<br />
+            ✉ <a href="mailto:uneb@uneb.ac.ug">uneb@uneb.ac.ug</a><br />
+            🌐 <a href="https://www.uneb.ac.ug" target="_blank" rel="noopener">www.uneb.ac.ug</a>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Portal Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="centres.html">Regional Centres</a></li>
+            <li><a href="contact.html">Contact &amp; Verify</a></li>
+            <li><a href="report.html">Report a Forgery</a></li>
+            <li><a href="guidelines.html">Employer Guidelines</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Anti-Fraud Hotline</h4>
+          <p>Report suspected forgeries 24/7 on our dedicated toll-free hotline.</p>
+          <p style="font-size:1.1rem; font-weight:700; color:#e8c158; margin-top:.5rem;">
+            📞 0800-100-200
+          </p>
+          <p style="font-size:.78rem;">Toll-free · Available 24/7</p>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          &copy; 2025 Uganda National Examinations Board. All rights reserved.
+          Registered under the Uganda National Examinations Board Act, Cap. 137.
+        </p>
+        <p>
+          <a href="#">Privacy Policy</a> &nbsp;|&nbsp;
+          <a href="#">Terms of Use</a> &nbsp;|&nbsp;
+          <a href="#">Accessibility</a>
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

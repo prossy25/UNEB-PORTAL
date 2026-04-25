@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="UNEB Employer Guidelines — comprehensive guide for employers on how to verify academic certificates and protect their organisations from credential fraud in Uganda." />
+  <title>Employer Guidelines | UNEB Certificate Verification Portal Uganda 2025</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── Guidelines-specific styles ── */
+    .guideline-block {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      transition: box-shadow .25s;
+    }
+    .guideline-block:hover { box-shadow: var(--shadow-md); }
+
+    .guideline-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--navy);
+      padding: 1rem 1.4rem;
+    }
+
+    .guideline-number {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+      min-width: 2.2rem;
+      line-height: 1;
+    }
+
+    .guideline-header h3 {
+      color: var(--white);
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .guideline-body {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .guideline-body p { font-size: .93rem; }
+
+    .guideline-body ul {
+      list-style: none;
+      padding: 0;
+      margin: .75rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+    }
+
+    .guideline-body ul li {
+      display: flex;
+      gap: .65rem;
+      font-size: .9rem;
+      align-items: flex-start;
+    }
+
+    .guideline-body ul li::before {
+      content: '▸';
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: .05rem;
+    }
+
+    /* FAQ accordion (CSS-only toggle) */
+    .faq-item {
+      border: 1px solid var(--grey-200);
+      border-radius: var(--radius);
+      margin-bottom: .75rem;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: .9rem 1.2rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: .94rem;
+      color: var(--navy);
+      background: var(--cream);
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: '+';
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--gold);
+      flex-shrink: 0;
+      transition: transform .2s;
+    }
+
+    .faq-item[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-item[open] summary {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .faq-item[open] summary::after { color: var(--gold-light); }
+
+    .faq-answer {
+      padding: 1rem 1.2rem;
+      font-size: .9rem;
+      background: var(--white);
+      border-top: 2px solid var(--gold);
+    }
+
+    /* Penalty table */
+    .penalty-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+    }
+
+    .penalty-table th {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: .7rem 1rem;
+      text-align: left;
+      border: 1px solid var(--navy-light);
+    }
+
+    .penalty-table td {
+      padding: .7rem 1rem;
+      border: 1px solid var(--grey-200);
+      vertical-align: top;
+    }
+
+    .penalty-table tbody tr:nth-child(even) td { background: #eef2f9; }
+
+    .tag {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .2rem .55rem;
+      border-radius: 2rem;
+    }
+
+    .tag-red    { background: #fde8e8; color: #c0392b; }
+    .tag-amber  { background: #fef3e2; color: #d35400; }
+    .tag-green  { background: #e8f8f2; color: #1a7a4a; }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: .55rem;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: var(--gold);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.2rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.65rem;
+      top: .35rem;
+      width: 10px; height: 10px;
+      background: var(--navy);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+    }
+
+    .timeline-item h4 {
+      font-size: .92rem;
+      margin-bottom: .2rem;
+      color: var(--navy);
+    }
+
+    .timeline-item p {
+      font-size: .85rem;
+      color: var(--grey-600);
+      margin: 0;
+    }
+  </style>
+</head>
+<body class="page-wrapper">
+
+  <!-- ═══════════════════════════════ ALERT BANNER ═══════════════════════════════ -->
+  <div class="alert-banner" role="alert">
+    ⚠ Urgent Notice: Rising Certificate Forgeries — Verify Before You Hire — Use This Portal
+  </div>
+
+  <!-- ═══════════════════════════════ HEADER ════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="index.html" class="site-logo" aria-label="UNEB Certificate Verification Portal Home">
+        <div class="logo-badge" aria-hidden="true">UNEB</div>
+        <div class="logo-text">
+          Certificate Verification Portal
+          <span>Uganda National Examinations Board · 2025</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="centres.html">Regional Centres</a></li>
+          <li><a href="contact.html">Contact &amp; Verify</a></li>
+          <li><a href="report.html">Report Forgery</a></li>
+          <li><a href="guidelines.html" class="active" aria-current="page">Employer Guidelines</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════ MAIN ══════════════════════════════════════ -->
+  <main>
+
+    <!-- ── HERO ──────────────────────────────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="guidelines-hero-heading">
+      <div class="container hero-content">
+        <p class="hero-eyebrow">Official UNEB Guidance · 2025</p>
+        <h1 id="guidelines-hero-heading">Employer Guidelines for Certificate Verification</h1>
+        <p>
+          Everything Ugandan employers need to know about verifying academic credentials,
+          spotting forgeries, understanding legal obligations, and protecting their organisations
+          from the consequences of hiring unqualified individuals.
+        </p>
+        <div class="hero-badges">
+          <span class="badge gold">Updated April 2025</span>
+          <span class="badge">UCE · UACE · Degrees</span>
+          <span class="badge">Legal Reference Included</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <!-- ── INTRO ─────────────────────────────────────────────────────────────── -->
+      <section aria-labelledby="intro-heading" class="mt-4 mb-4">
+        <div class="section-heading">
+          <h2 id="intro-heading">Why These Guidelines Matter</h2>
+          <p>The legal and operational case for mandatory certificate verification</p>
+        </div>
+        <div class="card">
+          <p>
+            Employers in Uganda bear a legal duty of care when making hiring decisions. Under the
+            <strong>Employment Act, Cap. 219</strong> and supporting guidelines issued by the
+            <strong>Ministry of Gender, Labour and Social Development</strong>, employers are
+            expected to take reasonable steps to confirm the qualifications of candidates before
+            appointment to positions where those qualifications are a condition of employment.
+          </p>
+          <p>
+            The Uganda National Examinations Board has prepared these guidelines to assist HR
+            practitioners, compliance officers, and recruitment managers in discharging that duty
+            efficiently. The guidelines cover the full verification lifecycle — from identifying
+            suspicious documents during screening, through formal submission to UNEB, to retaining
+            records and responding if a forgery is confirmed.
+          </p>
+          <div class="info-box">
+            <strong>Legal Basis:</strong> Employers who negligently hire individuals on the
+            strength of forged certificates may face civil liability claims, regulatory sanctions,
+            and reputational damage. UNEB's certified verification report provides a legally
+            admissible record of due diligence.
+          </div>
+        </div>
+      </section>
+
+      <!-- ── MAIN GUIDELINES ────────────────────────────────────────────────────── -->
+      <section aria-labelledby="guidelines-heading" class="mb-4">
+        <div class="section-heading">
+          <h2 id="guidelines-heading">Core Employer Guidelines</h2>
+          <p>Follow all nine guidelines below as part of your recruitment and HR compliance process</p>
+        </div>
+
+        <!-- Guideline 1 -->
+        <div class="guideline-block">
+          <div class="guideline-header">
+            <span class="guideline-number">01</span>
+            <h3>Make Certificate Verification a Mandatory Pre-Employment Step</h3>
+          </div>
+          <div class="guideline-body">
+            <p>
+              Certificate verification should never be treated as optional or left to the discretion
+              of individual hiring managers. Organisations must embed UNEB verification as a
+              non-negotiable step in the formal hiring checklist for every candidate whose academic
+              qualifications are a condition of the role.
+            </p>
+            <ul>
+              <li>Update your HR policy to require UNEB verification before any conditional offer becomes unconditional.</li>
+              <li>Instruct all hiring managers that verbal or written assurances from candidates do not substitute for official verification.</li>
+              <li>For senior roles, extend verification to cover all academic certificates listed on the CV, not only the highest qualification.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Guideline 2 -->
+        <div class="guideline-block">
+          <div class="guideline-header">
+            <span class="guideline-number">02</span>
+            <h3>Always Inspect the Original Physical Certificate</h3>
+          </div>
+          <div class="guideline-body">
+            <p>
+              Photocopies, scanned PDFs, and email attachments of certificates must never be
+              accepted as primary evidence of qualification at any stage of the hiring process.
+              Insist on inspecting the original document in person during the interview or
+              assessment stage.
+            </p>
+            <ul>
+              <li>Check that the certificate paper has appropriate weight, texture, and is free from visible lamination (UNEB does not laminate original certificates).</li>
+              <li>Verify that the UNEB official seal and signature of the Executive Secretary are present and not blurred, pixelated, or inconsistent in colour.</li>
+              <li>Confirm that the candidate's full name, index number, school name, and year of examination match the information provided in their application form.</li>
+              <li>For certificates issued from May 2025 onwards, scan the QR code using any smartphone camera and verify the result on the UNEB portal.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Guideline 3 -->
+        <div class="guideline-block">
+          <div class="guideline-header">
+            <span class="guideline-number">03</span>
+            <h3>Recognise the Common Signs of a Forged Certificate</h3>
+          </div>
+          <div class="guideline-body">
+            <p>
+              Trained HR staff should be able to identify preliminary indicators of forgery before
+              a formal submission to UNEB. The following red flags have been identified from
+              certificates seized in 2024–2025 operations.
+            </p>
+            <ul>
+              <li><strong>Inconsistent fonts:</strong> A mix of font sizes, weights, or typefaces within the same printed line is a strong indicator of digital manipulation.</li>
+              <li><strong>Misaligned text or borders:</strong> Text that is not horizontally aligned with ruled lines, or borders that are uneven in weight or colour.</li>
+              <li><strong>Incorrect index number format:</strong> UNEB UCE index numbers follow the format U#### / ### — any deviation from this format is suspicious.</li>
+              <li><strong>Missing or smudged watermark:</strong> Authentic UNEB certificates carry a watermark visible when held to light; its absence or poor quality indicates a counterfeit.</li>
+              <li><strong>Unusual grade distributions:</strong> A candidate with 8 Distinction grades and no passes, or a perfect aggregate score, warrants closer scrutiny.</li>
+              <li><strong>Discrepancies between certificate and transcript:</strong> The grades on the certificate must exactly match those on the academic transcript; any difference indicates tampering.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Guideline 4 -->
+        <div class="guideline-block">
+          <div class="guideline-header">
+            <span class="guideline-number">04</span>
+            <h3>Submit Verification Requests Promptly — Do Not Delay Hiring Decisions</h3>
+          </div>
+          <div class="guideline-body">
+            <p>
+              To avoid unnecessary delays to your recruitment process, submit the UNEB verification
+              request as early as possible — ideally at the point of issuing a conditional offer
+              letter, rather than waiting until the candidate has resigned from their current
+              employment.
+            </p>
+            <ul>
+              <li>Standard processing time is five working days; express processing (48 hours) is available at double the standard fee.</li>
+              <li>Batch submissions of five or more certificates from the same employer receive priority scheduling at all regional centres.</li>
+              <li>Use this portal's online submission channel to avoid travel time and to receive automated status updates by email and SMS.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Guideline 5 -->
+        <div class="guideline-block">
+          <div class="guideline-header">
+            <span class="guideline-number">05</span>
+            <h3>Retain All Verification Reports on the Employee's Personnel File</h3>
+          </div>
+          <div class="guideline-body">
+            <p>
+              The UNEB Verification Report is a formal legal document. Upon receipt, it must be
+              stored securely on the employee's personnel file and retained for the duration of
+              employment plus a minimum of seven years after termination, in line with Uganda's
+              data retention best practices.
+            </p>
+            <ul>
+              <li>Store both the physical original and a scanned digital copy in a secure, access-controlled HR system.</li>
+              <li>Include the UNEB reference number from the verification report in the employee's HR database record for rapid retrieval during audits.</li>
+              <li>Do not discard verification reports even after the employee's departure — they may be required as evidence in future disciplinary or legal proceedings.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Guideline 6 -->
+        <div class="guideline-block">
+          <div class="guideline-header">
+            <span class="guideline-number">06</span>
+            <h3>Verify Certificates for Existing Employees During Periodic Audits</h3>
+          </div>
+          <div class="guideline-body">
+            <p>
+              The obligation to verify certificates is not limited to new hires. Organisations are
+              encouraged to conduct periodic credential audits of existing staff, particularly in
+              regulated sectors such as healthcare, engineering, finance, and education.
+            </p>
+            <ul>
+              <li>Schedule a rolling three-year audit cycle targeting staff whose roles require formal academic qualifications.</li>
+              <li>Prioritise verification of staff hired before 2020, when UNEB's digital verification infrastructure was less accessible.</li>
+              <li>Inform employees in advance through HR communications to avoid perceptions of mistrust; frame the exercise as a routine compliance requirement.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Guideline 7 -->
+        <div class="guideline-block">
+          <div class="guideline-header">
+            <span class="guideline-number">07</span>
+            <h3>Know Your Legal Obligations When a Forgery Is Confirmed</h3>
+          </div>
+          <div class="guideline-body">
+            <p>
+              If UNEB confirms that a certificate is fraudulent, the employer has both legal and
+              procedural obligations. Mishandling this situation can expose the organisation to
+              secondary liability.
+            </p>
+            <ul>
+              <li><strong>Suspend the employee immediately</strong> on full pay pending investigation, in accordance with your disciplinary policy.</li>
+              <li><strong>Do not destroy or return</strong> the forged certificate — it is evidence. Secure it and deliver it to the Uganda Police Force CID or UNEB Anti-Fraud Unit.</li>
+              <li><strong>File a formal complaint</strong> with UNEB via the Report Forgery page on this portal and obtain a complaint reference number.</li>
+              <li><strong>Consult your legal counsel</strong> regarding the employee's contract — employment procured through fraudulent misrepresentation is voidable from the outset under Ugandan contract law.</li>
+              <li><strong>Notify your sector regulator</strong> if your organisation operates in a licensed sector (e.g., notify the Financial Intelligence Authority if the employee held a regulated financial role).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Guideline 8 -->
+        <div class="guideline-block">
+          <div class="guideline-header">
+            <span class="guideline-number">08</span>
+            <h3>Train Your HR and Recruitment Teams Annually</h3>
+          </div>
+          <div class="guideline-body">
+            <p>
+              Document verification skills deteriorate quickly, especially as forgers continuously
+              update their techniques. UNEB recommends that all HR staff involved in recruitment
+              undergo annual refresher training on certificate authentication.
+            </p>
+            <ul>
+              <li>UNEB offers a free half-day Certificate Authentication Workshop for employer HR teams at all regional centres — contact your nearest centre to schedule a session.</li>
+              <li>Designate at least one trained "Verification Champion" in each department who is responsible for initial document inspection before formal UNEB submission.</li>
+              <li>Subscribe to UNEB's free Employer Alert Service to receive notifications when new forgery patterns are identified.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Guideline 9 -->
+        <div class="guideline-block">
+          <div class="guideline-header">
+            <span class="guideline-number">09</span>
+            <h3>Use Official Channels Only — Do Not Accept Informal "Verification" Services</h3>
+          </div>
+          <div class="guideline-body">
+            <p>
+              A number of unauthorised individuals and organisations are fraudulently offering
+              certificate verification services for a fee. These services are not recognised by
+              UNEB and their reports carry no legal weight. Employers must use only the official
+              UNEB channels listed on this portal.
+            </p>
+            <ul>
+              <li>Only verification reports bearing the official UNEB stamp, the signature of the Director of Quality Assurance, and a unique report reference number are legally valid.</li>
+              <li>UNEB never contacts employers to offer unsolicited verification services — if you receive such an approach, report it to the anti-fraud hotline immediately.</li>
+              <li>If in doubt about whether a verification provider is authorised, call the UNEB helpdesk on <strong>+256 41 4286511</strong> before making any payment.</li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── VERIFICATION TIMELINE ──────────────────────────────────────────────── -->
+      <section aria-labelledby="timeline-heading" class="mb-4">
+        <div class="section-heading">
+          <h2 id="timeline-heading">Typical Verification Timeline</h2>
+          <p>What happens after you submit a verification request to UNEB</p>
+        </div>
+
+        <div class="card">
+          <div class="timeline">
+            <div class="timeline-item">
+              <h4>Day 0 — Submission Received</h4>
+              <p>UNEB logs your request and issues an automated acknowledgement email with a unique reference number. Ensure your submission includes all required documents.</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Day 1 — Initial Document Check</h4>
+              <p>UNEB Quality Assurance staff review the submission for completeness and flag any missing documents. Incomplete submissions are returned within 24 hours.</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Day 2–3 — Database Cross-Reference</h4>
+              <p>The candidate's details (name, index number, school, examination year) are cross-referenced against UNEB's national examination records database.</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Day 4 — Physical Document Inspection</h4>
+              <p>For UCE and UACE certificates, trained forensic document examiners carry out a physical inspection of the original certificate submitted.</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Day 5 — Verification Report Issued</h4>
+              <p>The official UNEB Verification Report is issued, either confirming authenticity or flagging the document as fraudulent, and delivered to the employer by email and post.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PENALTIES TABLE ────────────────────────────────────────────────────── -->
+      <section aria-labelledby="penalties-heading" class="mb-4">
+        <div class="section-heading">
+          <h2 id="penalties-heading">Legal Penalties for Certificate Fraud in Uganda</h2>
+          <p>Summary of penalties applicable under Ugandan law — for awareness purposes only</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="penalty-table" aria-label="Summary of legal penalties for certificate fraud in Uganda">
+            <thead>
+              <tr>
+                <th scope="col">Offence</th>
+                <th scope="col">Applicable Law</th>
+                <th scope="col">Maximum Penalty</th>
+                <th scope="col">Severity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Possession of a forged academic certificate</td>
+                <td>Penal Code Act, Cap. 120, s.342</td>
+                <td>7 years imprisonment</td>
+                <td><span class="tag tag-red">High</span></td>
+              </tr>
+              <tr>
+                <td>Presenting a forged certificate to obtain employment</td>
+                <td>Penal Code Act, Cap. 120, s.345</td>
+                <td>10 years imprisonment</td>
+                <td><span class="tag tag-red">High</span></td>
+              </tr>
+              <tr>
+                <td>Manufacturing or distributing forged certificates</td>
+                <td>Penal Code Act, Cap. 120, s.346</td>
+                <td>14 years imprisonment</td>
+                <td><span class="tag tag-red">High</span></td>
+              </tr>
+              <tr>
+                <td>Employer negligently hiring on a forged certificate</td>
+                <td>Employment Act, Cap. 219 (civil liability)</td>
+                <td>Civil damages — no fixed ceiling</td>
+                <td><span class="tag tag-amber">Medium</span></td>
+              </tr>
+              <tr>
+                <td>Failure to report a known forged certificate</td>
+                <td>Anti-Corruption Act 2009, s.19</td>
+                <td>UGX 480,000 fine or 2 years imprisonment</td>
+                <td><span class="tag tag-amber">Medium</span></td>
+              </tr>
+              <tr>
+                <td>Voluntary reporting of forgery to authorities</td>
+                <td>UNEB Anti-Fraud Policy 2024</td>
+                <td>Employer protected from liability</td>
+                <td><span class="tag tag-green">Protected</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-muted mt-2" style="font-size:.78rem;">
+          Disclaimer: This table is provided for general awareness only and does not constitute legal advice.
+          Employers should consult qualified legal counsel regarding their specific circumstances.
+        </p>
+      </section>
+
+      <!-- ── FAQ ───────────────────────────────────────────────────────────────── -->
+      <section aria-labelledby="faq-heading" class="mb-4">
+        <div class="section-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <p>Answers to common employer queries about the UNEB verification process</p>
+        </div>
+
+        <details class="faq-item">
+          <summary>How long does UNEB take to verify a certificate?</summary>
+          <div class="faq-answer">
+            <p>Standard verification takes five working days from receipt of a complete, valid submission. An express service (48-hour turnaround) is available at double the standard fee of UGX 50,000 per certificate. Processing times may be extended during national examination periods (April–May and October–November).</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can we verify certificates for candidates who have not yet started work?</summary>
+          <div class="faq-answer">
+            <p>Yes. You may submit a verification request at any stage of the recruitment process, including before a conditional offer is made. The candidate's written consent should be obtained and a copy retained on file before submitting their documents to UNEB.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What if the candidate studied abroad? Can UNEB verify foreign certificates?</summary>
+          <div class="faq-answer">
+            <p>UNEB only verifies certificates issued within Uganda's national examination system (UCE, UACE, and registered Ugandan tertiary institutions). For foreign academic certificates, contact the Uganda National Council for Higher Education (UNCHE) at Plot 15, Baskerville Avenue, Kololo, Kampala — Tel: +256 41 4534686.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What happens if a certificate is confirmed as forged?</summary>
+          <div class="faq-answer">
+            <p>UNEB will issue a formal written notification to the employer stating that the certificate is fraudulent. The employer should immediately secure the document, suspend the employee pending investigation, and report the matter to the Uganda Police Force CID and UNEB's Anti-Fraud Unit using the Report Forgery page on this portal. Employers who take these steps in good faith are protected from civil liability under UNEB's Anti-Fraud Policy 2024.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is the verification fee refundable if the certificate is found to be genuine?</summary>
+          <div class="faq-answer">
+            <p>No. The verification fee covers the administrative and forensic cost of processing the request regardless of the outcome. Fees are non-refundable once a verification report has been issued. For bulk verification requests, discounted rates may be negotiated — contact the UNEB Verification Directorate at verification@uneb.ac.ug for details.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can we verify a certificate without the candidate present?</summary>
+          <div class="faq-answer">
+            <p>Yes, provided you have the candidate's written consent and the original certificate in your possession. For online submissions, the employer submits the required documents on behalf of the candidate. Walk-in submissions at regional centres also do not require the candidate to be present, as long as all required documents are included in the submission package.</p>
+          </div>
+        </details>
+
+      </section>
+
+      <!-- ── CTA CARDS ──────────────────────────────────────────────────────────── -->
+      <section class="mb-4" aria-label="Quick links">
+        <div class="card-grid three-col">
+          <div class="card" style="text-align:center;">
+            <p class="card-label">Submit a Request</p>
+            <h3>Verify a Certificate Now</h3>
+            <p style="font-size:.88rem;">Use our online form to submit a verification request to UNEB.</p>
+            <a href="contact.html" class="btn btn-primary mt-2">Go to Contact &amp; Verify</a>
+          </div>
+          <div class="card" style="text-align:center;">
+            <p class="card-label">Find a Centre</p>
+            <h3>Visit a Regional Centre</h3>
+            <p style="font-size:.88rem;">Browse all eight UNEB accredited regional examination centres.</p>
+            <a href="centres.html" class="btn btn-dark mt-2">View Regional Centres</a>
+          </div>
+          <div class="card" style="text-align:center;">
+            <p class="card-label">Suspicious Document?</p>
+            <h3>Report a Forgery</h3>
+            <p style="font-size:.88rem;">Report a suspected forged certificate to UNEB immediately.</p>
+            <a href="report.html" class="btn btn-primary mt-2" style="background:var(--red-alert); color:var(--white);">Report Now</a>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /container -->
+
+  </main>
+
+  <!-- ═══════════════════════════════ FOOTER ════════════════════════════════════ -->
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-col">
+          <h4>UNEB Headquarters</h4>
+          <address>
+            Uganda National Examinations Board<br />
+            Plot 35, Martyrs Way, Ntinda<br />
+            P.O. Box 7066<br />
+            Kampala, Uganda
+          </address>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Details</h4>
+          <p>
+            📞 +256 41 4286509 / +256 41 4286510<br />
+            📠 +256 41 4254933<br />
+            ✉ <a href="mailto:uneb@uneb.ac.ug">uneb@uneb.ac.ug</a><br />
+            🌐 <a href="https://www.uneb.ac.ug" target="_blank" rel="noopener">www.uneb.ac.ug</a>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Portal Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="centres.html">Regional Centres</a></li>
+            <li><a href="contact.html">Contact &amp; Verify</a></li>
+            <li><a href="report.html">Report a Forgery</a></li>
+            <li><a href="guidelines.html">Employer Guidelines</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Anti-Fraud Hotline</h4>
+          <p>Report suspected forgeries 24/7 on our dedicated toll-free hotline.</p>
+          <p style="font-size:1.1rem; font-weight:700; color:#e8c158; margin-top:.5rem;">
+            📞 0800-100-200
+          </p>
+          <p style="font-size:.78rem;">Toll-free · Available 24/7</p>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          &copy; 2025 Uganda National Examinations Board. All rights reserved.
+          Registered under the Uganda National Examinations Board Act, Cap. 137.
+        </p>
+        <p>
+          <a href="#">Privacy Policy</a> &nbsp;|&nbsp;
+          <a href="#">Terms of Use</a> &nbsp;|&nbsp;
+          <a href="#">Accessibility</a>
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
